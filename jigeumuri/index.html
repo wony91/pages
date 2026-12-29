@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>지금우리 - 친구들 지금 뭐해?</title>
+<meta name="description" content="친구들이 지금 뭐 하는지 홈 화면 위젯에 미니미로 떠요. 아이폰과 안드로이드에서 받을 수 있어요.">
+<link rel="canonical" href="https://wony91.github.io/pages/jigeumuri/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="지금우리">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://wony91.github.io/pages/jigeumuri/">
+<meta property="og:title" content="지금우리 - 친구들 지금 뭐해?">
+<meta property="og:description" content="친구들이 지금 뭐 하는지 홈 화면 위젯에 미니미로 떠요.">
+<meta property="og:image" content="https://wony91.github.io/pages/jigeumuri/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="지금우리의 미니미 네 명과 '친구들 지금 뭐해?'">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FF8FB1">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" href="img/jua.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Jua;src:url(img/jua.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--ink:#432637;--sub:#5E3F4E;--pink:#FF8FB1;--soft:#FFE3EC;--j:Jua,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--soft);color:var(--ink);font:500 17px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip;-webkit-text-size-adjust:100%}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2{font-family:var(--j);font-weight:400;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,12.5vw,84px);line-height:1.08}
+h2{font-size:clamp(32px,8.4vw,50px);line-height:1.18}
+p{margin:0;text-wrap:pretty}
+.band{padding:clamp(56px,9vw,104px) max(20px,calc((100vw - 1040px)/2))}
+.two{display:grid;gap:32px;align-items:center}
+.txt{display:grid;gap:14px;max-width:30em}
+.txt p{color:var(--sub)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+/* 첫 화면 */
+.hero{background:var(--pink);position:relative;overflow:hidden;padding-top:22px;padding-bottom:0;text-align:center}
+.brand{display:inline-flex;align-items:center;gap:10px;font:25px/1 var(--j)}
+.brand img{width:38px;border-radius:10px}
+.hero .txt{margin:clamp(26px,5vw,44px) auto 0;justify-items:center;gap:16px;position:relative;z-index:2}
+.hero .txt p{color:var(--ink)}
+.stores{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.stores{--h:52px}
+.stores a{display:block;border-radius:9px;height:var(--h)}
+.stores img{height:var(--h);width:auto;max-width:none}
+/* 구글 배지는 파일에 여백이 있어서, 보이는 크기를 애플 배지와 맞춘다 */
+.stores a[data-os=android]{width:calc(var(--h)*3.365)}
+.stores a[data-os=android] img{height:calc(var(--h)*1.302);margin:calc(var(--h)*-0.151) 0 0 calc(var(--h)*-0.000)}
+.txt .fine{font-size:14px;line-height:1.5}
+.cast{position:relative;margin:26px calc(50% - 50vw) 0;height:clamp(300px,74vw,440px)}
+.cast::before{content:"";position:absolute;left:50%;top:58%;width:max(1500px,150vw);height:900px;transform:translateX(-50%);border-radius:50%;background:var(--soft)}
+.cast div{position:absolute;inset:0;width:min(100%,600px);margin:auto}
+.cast img{position:absolute}
+.cast img:nth-child(1){width:29%;left:23%;top:0}
+.cast img:nth-child(2){width:31%;left:50%;top:0}
+.cast img:nth-child(3){width:33%;left:3%;bottom:16px}
+.cast img:nth-child(4){width:44%;right:0;bottom:18px}
+
+/* 위젯 */
+.w-band{background:#D3EAF7}
+.widget{background:#fff;border-radius:26px;padding:16px 14px 14px;box-shadow:0 10px 28px #2c556b26;width:100%;max-width:500px;margin:auto}
+.widget b{font-size:14px;font-weight:600;padding-left:6px}
+.widget ul{list-style:none;margin:2px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.widget li{text-align:center;font-size:13px;color:#6F5F6A;overflow:hidden}
+.widget li img{width:134%;height:auto;max-width:none;margin:0 -17%}
+
+/* 상태 고르기 */
+.p-band{background:#E3DAF7}
+.pick{background:#fff;border-radius:30px;padding:18px;width:100%;max-width:460px;margin:auto}
+.stage{background:var(--soft);border-radius:22px;text-align:center;padding:4px 12px 18px}
+.stage img{width:min(100%,290px);height:auto;aspect-ratio:1;margin:auto}
+.stage strong{font:400 27px/1.2 var(--j)}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.chips button{font-family:inherit;font-size:15px;font-weight:600;line-height:1.2;color:var(--ink);background:#F7F4FB;border:2px solid transparent;border-radius:15px;min-height:50px;padding:4px 2px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--soft);border-color:#AD4169}
+
+/* 같이 */
+.g-band{background:#CDEBDD;text-align:center}
+.g-band .txt{margin:auto;justify-items:center}
+.camp{margin:30px auto 0;max-width:820px}
+.camp span{display:table;margin:0 auto 14px;background:#fff;border-radius:22px;padding:8px 22px;font-weight:700;font-size:16px}
+.camp img{width:100%;height:auto}
+
+/* 콕 */
+.k-band{background:#FFDCC4}
+.sheet{background:#FFFEFD;border-radius:28px;padding:20px;width:100%;max-width:420px;margin:auto;box-shadow:0 10px 28px #7a45201f}
+.who{display:flex;align-items:center;gap:12px}
+.who img{width:56px;height:56px;border-radius:50%;background:#FFE4EB;padding:6px}
+.who strong{display:block;font:400 25px/1.2 var(--j)}
+.who span{font-size:14px;color:var(--sub)}
+.wake{width:100%;min-height:68px;margin-top:16px;border:0;border-radius:20px;background:#FF89AB;color:#402333;font:400 23px/1 var(--j);display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer}
+.wake img{width:42px;height:42px;border-radius:50%;background:#FFE8F0;padding:5px}
+.wake:active img{transform:translateX(-5px)}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;font-size:14px;font-weight:600;text-align:center}
+.acts span{background:#FFF2EF;border-radius:15px;padding:12px 2px}
+.said{min-height:1.6em;margin-top:12px;text-align:center;font-size:15px;color:var(--sub)}
+
+/* 방, 받기 */
+.r-band{background:#fff}
+.r-band .txt{margin:auto;text-align:center;justify-items:center}
+.end{background:#FFDF8A;text-align:center}
+.end .txt{margin:auto;justify-items:center;gap:18px}
+.end .icon{width:112px;height:auto;border-radius:26px}
+footer{background:var(--ink);color:#F6E4EB;padding:32px 20px 44px;text-align:center;font-size:14px}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px;margin-bottom:8px}
+footer nav a{padding:10px 0}
+footer small{display:block;margin-top:14px;font-size:13px;color:#CDB3BF}
+
+@media(min-width:800px){
+ body{font-size:18px}
+ .two{grid-template-columns:1fr 1fr;gap:56px}
+ .flip>:first-child{order:2}
+ .stores{--h:58px}
+}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <div class="brand"><img src="img/icon.png" alt="" width="38" height="38">지금우리</div>
+  <div class="txt">
+    <h1>친구들 <br>지금 뭐해?</h1>
+    <p>지금 하는 걸 하나 고르면 내 미니미가 친구들 홈 화면 위젯에 떠요.</p>
+    <div class="stores">
+      <a data-os="ios" href="https://apps.apple.com/kr/app/id6848376123"><img src="img/badge-app-store.svg" alt="App Store에서 다운로드하기"></a>
+      <a data-os="android" href="https://play.google.com/store/apps/details?id=com.jigeumuri.app"><img src="img/badge-google-play.png" alt="Google Play에서 다운로드하기"></a>
+    </div>
+    <p class="fine">무료로 받을 수 있고, 일부 아이템은 보석으로 구매해요.</p>
+  </div>
+  <div class="cast"><div>
+    <img src="img/stand_b.webp" alt=""><img src="img/stand_d.webp" alt=""><img src="img/stand_a.webp" alt=""><img src="img/stand_c.webp" alt="">
+  </div></div>
+</header>
+
+<main>
+<section class="band w-band two">
+  <div class="txt">
+    <h2>앱을 안 열어도 보여요</h2>
+    <p>친구가 뭐 하는지, 그걸 한 지 얼마나 됐는지 홈 화면 위젯에 떠요. 답장이 늦으면 위젯부터 보세요. 자고 있을지도 몰라요.</p>
+  </div>
+  <div class="widget" role="img" aria-label="위젯 예시. 공부 3시간, 게임 2시간, 커피 15분, 자는 중 8시간">
+    <b>단짝방</b>
+    <ul>
+      <li><picture><source media="(prefers-reduced-motion:reduce)" srcset="img/study_still.webp"><img src="img/study.webp" alt="" width="512" height="512"></picture>3시간</li>
+      <li><picture><source media="(prefers-reduced-motion:reduce)" srcset="img/w_game_still.webp"><img src="img/w_game.webp" alt="" width="360" height="360"></picture>2시간</li>
+      <li><picture><source media="(prefers-reduced-motion:reduce)" srcset="img/w_coffee_still.webp"><img src="img/w_coffee.webp" alt="" width="360" height="360"></picture>15분</li>
+      <li><picture><source media="(prefers-reduced-motion:reduce)" srcset="img/w_sleep_still.webp"><img src="img/w_sleep.webp" alt="" width="360" height="360"></picture>8시간</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band p-band two flip">
+  <div class="txt">
+    <h2>지금 뭐 해? 하나만 골라요</h2>
+    <p>공부, 카페, 지하철, 캠핑까지 20가지 모습이 있어요. “시험 D-3” 같은 한 줄 메모도 남길 수 있고요. 몇 가지만 먼저 눌러 보세요.</p>
+  </div>
+  <div class="pick">
+    <div class="stage" aria-live="polite"><img id="me" src="img/study_still.webp" alt="" width="512" height="512"><strong id="now">공부 중</strong></div>
+    <div class="chips" id="chips"></div>
+  </div>
+</section>
+
+<section class="band g-band">
+  <div class="txt">
+    <h2>같은 걸 고르면 한자리에 모여요</h2>
+    <p>같이 캠핑하고, 같이 공부하고, 같이 잠들어요.</p>
+  </div>
+  <div class="camp"><span>넷이 같이 캠핑 중</span>
+    <picture><source media="(prefers-reduced-motion:reduce)" srcset="img/camping_still.webp"><img src="img/camping.webp" alt="모닥불 앞에 모인 미니미 네 명" width="920" height="386" loading="lazy"></picture>
+  </div>
+</section>
+
+<section class="band k-band two">
+  <div class="txt">
+    <h2>아직도 자고 있으면 콕!</h2>
+    <p>콕 찌르면 친구에게 알림이 가요. 쓰담쓰담, 하트, 하이파이브도 보낼 수 있어요. 알림이 부담스러운 날엔 방해금지를 켜 두세요. 소리 없이 와요.</p>
+  </div>
+  <div class="sheet">
+    <div class="who"><img src="img/face_d.webp" alt="" width="56" height="56"><div><strong>도윤</strong><span>자는 중 · 8시간째</span></div></div>
+    <button class="wake" id="wake" type="button"><img src="img/poke.webp" alt="" width="42" height="42">깨우기</button>
+    <div class="acts"><span>쓰담쓰담</span><span>하트 던지기</span><span>하이파이브</span></div>
+    <p class="said" id="said" role="status">깨우기를 눌러 보세요</p>
+  </div>
+</section>
+
+<section class="band r-band">
+  <div class="txt">
+    <h2>초대한 친구만 들어와요</h2>
+    <p>방 하나에 2~4명이에요. 단짝, 스터디, 가족처럼 방을 따로 만들 수 있어요. 모르는 사람이 나를 찾을 방법은 없어요.</p>
+    <p>위치는 쓰지 않아요. 친구에게 보이는 건 내가 고른 상태와 메모뿐이에요.</p>
+  </div>
+</section>
+
+<section class="band end">
+  <div class="txt">
+    <img class="icon" src="img/icon.png" alt="" width="112" height="112">
+    <h2>친한 친구 <br>한 명만 있으면 돼요</h2>
+    <div class="stores">
+      <a data-os="ios" href="https://apps.apple.com/kr/app/id6848376123"><img src="img/badge-app-store.svg" alt="App Store에서 다운로드하기"></a>
+      <a data-os="android" href="https://play.google.com/store/apps/details?id=com.jigeumuri.app"><img src="img/badge-google-play.png" alt="Google Play에서 다운로드하기"></a>
+    </div>
+    <p class="fine">만 14세 이상 가입할 수 있어요.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <nav aria-label="안내"><a href="support/">고객 지원·문의</a><a href="use/">이용약관</a><a href="privacy/">개인정보처리방침</a><a href="delete/">계정 삭제</a></nav>
+  늬늬하우스
+  <small>Apple 로고와 App Store는 Apple Inc.의 상표예요. Google Play와 Google Play 로고는 Google LLC의 상표예요.</small>
+</footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  // 안드로이드로 들어오면 Google Play 버튼을 앞에 둔다
+  if (/Android/i.test(navigator.userAgent))
+    document.querySelectorAll('.stores').forEach(s => s.prepend(s.querySelector('[data-os=android]')));
+
+  // 상태 고르기
+  const S = [['study', '공부', '공부 중'], ['coffee', '커피', '커피 마시는 중'], ['subway', '지하철', '이동 중'], ['meal', '밥', '밥 먹는 중'],
+             ['game', '게임', '게임 중'], ['workout', '운동', '운동 중'], ['music', '음악', '음악 듣는 중'], ['sleep', '자는 중', '자는 중']];
+  const calm = matchMedia('(prefers-reduced-motion:reduce)');
+  let cur = '';
+  const pick = id => {
+    cur = id;
+    const src = `img/${id}.webp`, still = `img/${id}_still.webp`;
+    $('now').textContent = S.find(s => s[0] === id)[2];
+    $('me').src = still;
+    if (!calm.matches) { const m = new Image(); m.onload = () => { if (cur === id) $('me').src = src; }; m.src = src; }
+    for (const b of $('chips').children) b.setAttribute('aria-pressed', b.dataset.id === id);
+  };
+  for (const [id, label] of S) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.dataset.id = id; b.textContent = label; b.onclick = () => pick(id);
+    $('chips').append(b);
+  }
+  pick('study');
+
+  $('wake').onclick = () => { $('said').textContent = '도윤을 깨우고 있어요'; };
+}
+</script>
+</body>
+</html>
